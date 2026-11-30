@@ -66,3 +66,26 @@ Nginx는 443 포트에서 HTTPS 및 React 정적 파일을 제공하도록 정�
 MySQL 및 MLflow → MLflow 모델 등록 확인 → Serving → Backend → Frontend
 
 컨테이너별 실행 명령과 실제 상태는 검증 후 이 문서에 추가한다.
+
+## Pod 내부 서비스 컨테이너 생성
+
+podman container create 명령어를 사용하여
+하나의 Pod에 서비스별 컨테이너를 독립적으로 생성하였다.
+
+| 검증 항목 | 결과 |
+| --- | --- |
+| Frontend 생성 | PASS |
+| Backend 생성 | PASS |
+| Serving 생성 | PASS |
+| MLflow 생성 | PASS |
+| MySQL 생성 | PASS |
+| 전체 컨테이너 수 | 6개 |
+| Pod 상태 | Created |
+| 서비스 실행 및 통신 | 미검증 |
+
+실행 스크립트:
+[05-create-containers.sh](../scripts/aim/05-create-containers.sh)
+
+현재 단계에서는 데이터 적재 및 모델 등록을 진행하지 않았다.
+서비스 실행에 필요한 환경변수, 인증서 및 저장소 연결은
+별도의 단계에서 구성한다.

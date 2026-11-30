@@ -54,3 +54,35 @@ ls -ld certs data/storage data/mlflow
 `mysql_data`는 팀 프로젝트 `compose.yaml`에 이미 정의된 Volume이다. 개별 Podman 명령으로 생성하는 작업은 아직 수행하지 않았다.
 
 기존 `03-create-network.sh`는 최초 생성용이며 중복 실행 시 오류가 발생할 수 있다. 스크립트 자체의 실행 검증은 아직 진행하지 않았다.
+
+
+## Podman Pod 구축
+
+기존 팀 프로젝트의 README 및 Compose 설정을 기반으로
+cnc-wearpoint 네트워크에 개인 실습용 Pod를 생성하였다.
+
+```bash
+podman pod create \
+    --name cnc-wearpoint-pod \
+    --network cnc-wearpoint \
+    -p 127.0.0.1:8443:443 \
+    -p 127.0.0.1:5000:5000 \
+    -p 127.0.0.1:3306:3306
+```
+
+### 검증 결과
+
+| 항목 | 결과 |
+| --- | --- |
+| Pod 생성 | PASS |
+| Infra Container 생성 | PASS |
+| Network 설정 | PASS |
+| Port Mapping 설정 | PASS |
+| Shared Namespace | ipc, net, uts |
+| Pod 상태 | Created |
+| 서비스 실행 및 통신 | 미검증 |
+
+실행 스크립트: [04-create-pod.sh](../scripts/aim/04-create-pod.sh)
+
+팀 프로젝트 원본 설정은 변경하지 않았으며,
+5개 서비스를 동일 Pod에 배치하는 개인 실습 구성이다.
