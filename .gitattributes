@@ -1,0 +1,2 @@
+# Linux Shell Script 줄바꿈 형식 유지
+*.sh text eol=lf
