@@ -119,3 +119,82 @@ tmux display-message -p '#S'
 | 기존 세션 접속 확인 | PASS |
 | 화면 분할 | 미진행 |
 | 세션 분리 및 재접속 | 미진행 |
+
+## 9. tmux 좌우 화면 분할
+
+```bash
+tmux split-window -h
+```
+
+### 명령어 설명
+
+- split-window: 현재 Window를 여러 Pane으로 분할
+- -h: 좌우 방향으로 화면 분할
+
+실행 결과: 좌우 화면 분할 성공.
+
+## 10. tmux 상하 화면 분할
+
+```bash
+tmux split-window -v
+```
+
+### 명령어 설명
+
+- -v: 상하 방향으로 화면 분할
+
+오른쪽 Pane을 상하로 분할하여
+총 3개의 Pane을 구성하였다.
+
+## 11. Pane 목록 조회
+
+```bash
+tmux list-panes
+```
+
+### 실행 결과
+
+```text
+0: [48x36] [history 17/2000, 4876 bytes] %0
+1: [47x18] [history 0/2000, 1046 bytes] %1
+2: [47x17] [history 0/2000, 779 bytes] %2 (active)
+```
+
+| Pane | 크기 | 위치 | 상태 |
+| --- | --- | --- | --- |
+| 0 | 48x36 | 왼쪽 | 정상 |
+| 1 | 47x18 | 오른쪽 상단 | 정상 |
+| 2 | 47x17 | 오른쪽 하단 | Active |
+
+## 12. tmux 구성 요소
+
+| 구성 요소 | 설명 |
+| --- | --- |
+| Session | 터미널 작업 세션 관리 단위 |
+| Window | Session 내부의 터미널 창 |
+| Pane | Window 내부의 분할된 터미널 |
+
+현재 구성:
+
+```text
+Session 0
+└── Window 0
+    ├── Pane 0
+    ├── Pane 1
+    └── Pane 2
+```
+
+## 13. 화면 분할 검증 결과
+
+| 검증 항목 | 결과 |
+| --- | --- |
+| 좌우 화면 분할 | PASS |
+| 상하 화면 분할 | PASS |
+| Pane 목록 조회 | PASS |
+| Pane 3개 구성 | PASS |
+| 활성 Pane 확인 | PASS |
+| 동시 모니터링 | 미진행 |
+| 세션 분리 및 재접속 | 미진행 |
+
+tmux를 사용하여 하나의 SSH 접속 환경에서
+여러 터미널 작업 공간을 구성하였다.
