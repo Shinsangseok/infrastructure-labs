@@ -193,3 +193,20 @@ bash-completion-2.11-5.el9.noarch
 - 설치 버전: 2.11-5.el9
 - 자동완성 기능 동작: 확인 필요
 - 패키지 추가 설치 불필요
+
+## 17. Bash 자동완성 설정 적용
+
+```bash
+podman
+```
+
+실행 결과: 제공된 로그에 별도 출력 없음.
+
+```bash
+source /usr/share/bash-completion/bash_completion
+```
+
+Bash 자동완성 설정을 현재 셸에 적용하였다.
+
+- 설정 적용: 오류 없음
+- 자동완성 기능 동작: 추가 확인 필요
