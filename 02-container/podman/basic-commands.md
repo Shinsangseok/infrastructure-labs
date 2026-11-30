@@ -809,3 +809,190 @@ ls /usr/share/nginx/html
 
 컨테이너 내부 환경 및 Nginx 설정 구조를 확인하였다.
 설정 파일 및 웹 콘텐츠는 변경하지 않았다.
+
+## 32. 컨테이너 내부 셸 종료
+
+```bash
+exit
+```
+
+컨테이너 내부 셸에서 호스트 환경으로 복귀하였다.
+
+```bash
+podman ps
+```
+
+실행 결과:
+
+| 항목 | 결과 |
+| --- | --- |
+| Container ID | c2a68ea96d2e |
+| Name | nginx-lab |
+| Status | Up 8 minutes |
+| Ports | 0.0.0.0:8080->80/tcp |
+
+exec 명령어로 실행한 셸을 종료하더라도
+Nginx 컨테이너는 계속 실행되는 것을 확인하였다.
+
+## 33. 컨테이너 중지
+
+```bash
+podman stop nginx-lab
+```
+
+실행 결과:
+
+```text
+nginx-lab
+```
+
+실행 중인 컨테이너를 중지하였다.
+
+## 34. 컨테이너 중지 상태 확인
+
+```bash
+podman ps
+```
+
+실행 결과: 실행 중인 컨테이너 없음.
+
+```bash
+podman ps -a
+```
+
+실행 결과:
+
+| 항목 | 결과 |
+| --- | --- |
+| Container ID | c2a68ea96d2e |
+| Name | nginx-lab |
+| Status | Exited (0) |
+
+Exited (0)은 컨테이너 프로세스가 정상적으로
+종료되었음을 의미한다.
+
+stop은 컨테이너를 삭제하지 않고 실행만 중지한다.
+
+## 35. 중지된 컨테이너 시작
+
+```bash
+podman start nginx-lab
+```
+
+실행 결과:
+
+```text
+nginx-lab
+```
+
+```bash
+podman ps
+```
+
+실행 결과:
+
+| 항목 | 결과 |
+| --- | --- |
+| Container ID | c2a68ea96d2e |
+| Name | nginx-lab |
+| Status | Up 3 seconds |
+| Ports | 0.0.0.0:8080->80/tcp |
+
+기존 컨테이너 ID와 포트 매핑을 유지하면서
+컨테이너가 다시 실행되는 것을 확인하였다.
+
+## 36. 서비스 정상 동작 확인
+
+```bash
+curl -I http://localhost:8080
+```
+
+-I 옵션은 HTTP HEAD 요청을 통해
+응답 헤더를 조회한다.
+
+### 실행 결과
+
+```text
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Mon, 30 Nov 2026 01:26:25 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Thu, 19 Nov 2026 19:39:06 GMT
+Connection: keep-alive
+ETag: "6aff505a-380"
+Accept-Ranges: bytes
+```
+
+### 주요 HTTP 응답 헤더
+
+| 항목 | 설명 |
+| --- | --- |
+| HTTP/1.1 200 OK | HTTP 요청 성공 |
+| Server | 웹 서버 정보 |
+| Content-Type | 콘텐츠 유형 |
+| Content-Length | 응답 콘텐츠 크기 |
+| Last-Modified | 콘텐츠 최종 수정 시각 |
+| Connection | 연결 유지 방식 |
+| ETag | 콘텐츠 버전 식별자 |
+| Accept-Ranges | 범위 요청 지원 여부 |
+
+컨테이너 시작 이후 Nginx 서비스가
+정상적으로 동작하는 것을 확인하였다.
+
+## 37. 컨테이너 재시작
+
+```bash
+podman restart nginx-lab
+```
+
+실행 결과:
+
+```text
+nginx-lab
+```
+
+```bash
+podman ps
+```
+
+실행 결과:
+
+| 항목 | 결과 |
+| --- | --- |
+| Container ID | c2a68ea96d2e |
+| Name | nginx-lab |
+| Status | Up 5 seconds |
+| Ports | 0.0.0.0:8080->80/tcp |
+
+컨테이너를 재시작한 후에도 기존 Container ID가
+유지되는 것을 확인하였다.
+
+## 38. 컨테이너 생명주기 명령어 비교
+
+| 명령어 | 설명 | 기존 컨테이너 ID |
+| --- | --- | --- |
+| podman run | 새로운 컨테이너 생성 및 실행 | 신규 생성 |
+| podman exec | 실행 중인 컨테이너에서 명령어 실행 | 유지 |
+| podman stop | 컨테이너 중지 | 유지 |
+| podman start | 중지된 컨테이너 시작 | 유지 |
+| podman restart | 컨테이너 재시작 | 유지 |
+| podman rm | 컨테이너 삭제 | 제거 |
+
+## 39. 컨테이너 생명주기 검증 결과
+
+| 검증 항목 | 결과 |
+| --- | --- |
+| 컨테이너 내부 셸 종료 | PASS |
+| 셸 종료 후 서비스 유지 | PASS |
+| 컨테이너 중지 | PASS |
+| 정상 종료 코드 확인 | PASS |
+| 컨테이너 시작 | PASS |
+| 시작 후 HTTP 200 응답 | PASS |
+| 컨테이너 재시작 | PASS |
+| Container ID 유지 | PASS |
+| 재시작 후 HTTP 응답 | 미검증 |
+| 컨테이너 삭제 | 미진행 |
+
+컨테이너 생명주기 관리 명령어를 실습하였다.
+기존 컨테이너와 이미지는 삭제하지 않았다.
