@@ -72,3 +72,33 @@ Podman을 통한 Docker CLI 호환 동작을 확인하였다.
 모든 기본 조회 명령어가 정상적으로 실행되었다.
 실제 컨테이너 생성 및 실행은 아직 검증하지 않았다.
 '@ | Set-Content -Path "02-container/podman/basic-commands.md" -Encoding UTF8
+
+## 7. 컨테이너 이미지 목록 조회
+
+```bash
+podman images
+```
+
+실행 결과:
+
+```text
+REPOSITORY  TAG         IMAGE ID    CREATED     SIZE
+```
+
+현재 로컬에 저장된 컨테이너 이미지가 없다.
+
+### 출력 항목 설명
+
+| 항목 | 설명 |
+| --- | --- |
+| REPOSITORY | 이미지 저장소 이름 |
+| TAG | 이미지 버전 또는 식별 태그 |
+| IMAGE ID | 이미지 고유 식별자 |
+| CREATED | 이미지 생성 시점 |
+| SIZE | 이미지 크기 |
+
+### 확인 결과
+
+- 이미지 목록 조회: PASS
+- 로컬 이미지: 0개
+- 이미지 다운로드: 미진행
