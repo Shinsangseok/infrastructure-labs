@@ -93,3 +93,78 @@ Podman 관련 패키지 설치 완료.
 - Docker 데몬 시작 명령어 생략
 - Bash 자동완성 패키지 설치 재시도 필요
 - Podman 실행 검증 필요
+
+## 10. 환경 설정 적용
+
+```bash
+source /etc/profile
+```
+
+현재 셸에 시스템 환경 설정을 다시 적용하였다.
+
+## 11. Bash 자동완성 확인
+
+```bash
+complete -rp | grep podman
+```
+
+실행 결과: 출력 없음
+
+Podman 자동완성 등록 여부에 대한 추가 확인이 필요하다.
+
+## 12. Podman 설치 버전 확인
+
+```bash
+podman --version
+```
+
+실행 결과:
+
+```text
+podman version 5.8.5
+```
+
+## 13. Podman Compose 버전 확인
+
+```bash
+podman-compose --version
+```
+
+실행 결과:
+
+```text
+podman-compose version 1.5.0
+podman version 5.8.5
+```
+
+## 14. Docker CLI 호환 확인
+
+```bash
+docker --version
+```
+
+실행 결과:
+
+```text
+Emulate Docker CLI using podman.
+Create /etc/containers/nodocker to quiet msg.
+podman version 5.8.5
+```
+
+podman-docker 패키지를 통해 Docker CLI 명령어가
+Podman으로 연결되는 것을 확인하였다.
+
+Docker Engine을 별도로 설치하지 않고
+Docker 호환 명령어를 사용할 수 있다.
+
+## 15. 설치 검증 결과
+
+| 검증 항목 | 결과 |
+| --- | --- |
+| Podman 설치 | PASS |
+| Podman Compose 설치 | PASS |
+| Docker CLI 호환 | PASS |
+| SELinux 활성화 (설치 전 확인) | PASS |
+| Bash 자동완성 | 확인 필요 |
+| 컨테이너 실행 | 미검증 |
+| 방화벽 설정 | 실습 지침에 따라 생략 |
