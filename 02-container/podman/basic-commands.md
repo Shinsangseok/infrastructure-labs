@@ -511,3 +511,301 @@ CPU, Memory 및 Restart Policy를 설정할 필요가 있다.
 Podman 컨테이너의 실행 상태뿐만 아니라
 런타임, 네트워크, 스토리지, 보안 및
 리소스 관리 설정을 확인하였다.
+
+## 20. 컨테이너 포트 매핑 조회
+
+```bash
+podman port nginx-lab
+```
+
+### 실행 결과
+
+```text
+80/tcp -> 0.0.0.0:8080
+```
+
+### 결과 분석
+
+- 컨테이너 포트: 80/tcp
+- 호스트 포트: 8080
+- 바인딩 주소: 0.0.0.0
+
+호스트의 모든 IPv4 인터페이스에 8080 포트가
+바인딩되어 있으며, 컨테이너의 80 포트로 연결된다.
+
+외부 네트워크에서의 접근 가능 여부는 별도로 검증하지 않았다.
+
+## 21. 컨테이너 리소스 사용량 조회
+
+```bash
+podman stats --no-stream nginx-lab
+```
+
+### 명령어 옵션 설명
+
+| 옵션 | 설명 |
+| --- | --- |
+| stats | 컨테이너 리소스 사용량 조회 |
+| --no-stream | 지속적으로 갱신하지 않고 현재 상태를 한 번 출력 |
+| nginx-lab | 조회할 컨테이너 이름 |
+
+### 실행 결과
+
+| 항목 | 결과 |
+| --- | --- |
+| Container ID | c2a68ea96d2e |
+| Name | nginx-lab |
+| CPU Usage | 0.05% |
+| Memory Usage | 4.854 MB |
+| Memory Limit | 8.322 GB |
+| Memory Usage Percent | 0.06% |
+| Network I/O | 378 B / 962 B |
+| Block I/O | 0 B / 0 B |
+| PIDS | 5 |
+| CPU Time | 161.681 ms |
+| Average CPU Usage | 0.05% |
+
+### 리소스 항목 설명
+
+| 항목 | 설명 |
+| --- | --- |
+| CPU % | CPU 사용률 |
+| MEM USAGE | 현재 메모리 사용량 |
+| MEM LIMIT | 표시된 메모리 사용 한도 |
+| MEM % | 메모리 한도 대비 사용률 |
+| NET IO | 네트워크 수신 및 송신량 |
+| BLOCK IO | 블록 장치 읽기 및 쓰기량 |
+| PIDS | 프로세스 및 스레드 수 |
+| CPU TIME | 누적 CPU 사용 시간 |
+| AVG CPU % | 평균 CPU 사용률 |
+
+### 확인 결과
+
+- CPU 사용률: 0.05%
+- 메모리 사용량: 4.854 MB
+- 메모리 사용률: 0.06%
+- 별도 CPU 및 메모리 제한 미설정
+- 리소스 사용량 조회 정상
+
+실습 시점에는 CPU 및 메모리 사용량이 낮았다.
+별도의 부하 테스트는 수행하지 않았다.
+
+## 22. 컨테이너 모니터링 검증 결과
+
+| 검증 항목 | 결과 |
+| --- | --- |
+| 컨테이너 로그 조회 | PASS |
+| 컨테이너 상세 정보 조회 | PASS |
+| 포트 매핑 조회 | PASS |
+| CPU 사용량 조회 | PASS |
+| 메모리 사용량 조회 | PASS |
+| 네트워크 I/O 조회 | PASS |
+| Block I/O 조회 | PASS |
+| PIDS 조회 | PASS |
+
+Podman의 기본 명령어를 활용하여
+컨테이너 상태 및 리소스 사용량을 확인하였다.
+
+## 23. 컨테이너 내부 접속
+
+```bash
+podman exec -it nginx-lab /bin/sh
+```
+
+### 명령어 옵션 설명
+
+| 옵션 | 설명 |
+| --- | --- |
+| exec | 실행 중인 컨테이너 내부에서 명령어 실행 |
+| -i | 표준 입력 유지 |
+| -t | 가상 터미널 할당 |
+| nginx-lab | 대상 컨테이너 이름 |
+| /bin/sh | 셸 실행 |
+
+Alpine Linux 기반 이미지이므로 /bin/sh를 사용하였다.
+
+## 24. 컨테이너 내부 사용자 확인
+
+```bash
+whoami
+```
+
+실행 결과:
+
+```text
+root
+```
+
+컨테이너 내부에서는 root 사용자로 표시된다.
+
+Rootless Podman은 User Namespace를 사용하므로
+컨테이너 내부의 root 권한과 호스트의 root 권한은 다르다.
+
+## 25. 현재 작업 디렉터리 확인
+
+```bash
+pwd
+```
+
+실행 결과:
+
+```text
+/
+```
+
+컨테이너 내부의 루트 디렉터리에서
+작업하고 있음을 확인하였다.
+
+## 26. 컨테이너 내부 파일시스템 조회
+
+```bash
+ls
+```
+
+실행 결과:
+
+```text
+bin                   home                  proc                  sys
+dev                   lib                   root                  tmp
+docker-entrypoint.d   media                 run                   usr
+docker-entrypoint.sh  mnt                   sbin                  var
+etc                   opt                   srv
+```
+
+### 주요 디렉터리 설명
+
+| 디렉터리 | 역할 |
+| --- | --- |
+| /bin | 기본 실행 명령어 |
+| /etc | 시스템 및 애플리케이션 설정 |
+| /usr | 프로그램 및 라이브러리 |
+| /var | 로그 및 가변 데이터 |
+| /proc | 프로세스 및 커널 정보 |
+| /sys | 커널 및 장치 정보 |
+| /tmp | 임시 파일 |
+| /root | root 사용자 홈 디렉터리 |
+
+## 27. 컨테이너 운영체제 확인
+
+```bash
+cat /etc/os-release
+```
+
+실행 결과:
+
+```text
+NAME="Alpine Linux"
+ID=alpine
+VERSION_ID=3.24.4
+PRETTY_NAME="Alpine Linux v3.24"
+HOME_URL="https://alpinelinux.org/"
+BUG_REPORT_URL="https://gitlab.alpinelinux.org/alpine/aports/-/issues"
+```
+
+호스트 운영체제는 EL9 계열이지만,
+컨테이너의 사용자 공간은 Alpine Linux로 구성되어 있다.
+
+컨테이너는 호스트와 Linux 커널을 공유한다.
+
+## 28. Nginx 버전 확인
+
+```bash
+nginx -v
+```
+
+실행 결과:
+
+```text
+nginx version: nginx/1.31.10
+```
+
+Nginx 버전을 정상적으로 확인하였다.
+
+## 29. Nginx 설정 파일 조회
+
+```bash
+cat /etc/nginx/nginx.conf
+```
+
+### 실행 결과
+
+```nginx
+user nginx;
+worker_processes auto;
+
+error_log /var/log/nginx/error.log notice;
+pid /run/nginx.pid;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+
+    log_format main '$remote_addr - $remote_user [$time_local] "$request" '
+                    '$status $body_bytes_sent "$http_referer" '
+                    '"$http_user_agent" "$http_x_forwarded_for"';
+
+    access_log /var/log/nginx/access.log main;
+
+    sendfile on;
+    #tcp_nopush on;
+
+    keepalive_timeout 65;
+
+    #gzip on;
+
+    include /etc/nginx/conf.d/*.conf;
+}
+```
+
+### 주요 설정 설명
+
+| 설정 | 설명 |
+| --- | --- |
+| user nginx | Worker Process 실행 사용자 |
+| worker_processes auto | Worker Process 수 자동 설정 |
+| worker_connections 1024 | Worker당 최대 동시 연결 수 |
+| error_log | 오류 로그 경로 |
+| access_log | HTTP 요청 로그 경로 |
+| sendfile on | 효율적인 파일 전송 활성화 |
+| keepalive_timeout 65 | HTTP 지속 연결 유지 시간 |
+| include | 외부 설정 파일 포함 |
+
+Nginx의 기본 설정 파일을 조회하였으며,
+설정 변경은 수행하지 않았다.
+
+## 30. Nginx 웹 콘텐츠 조회
+
+```bash
+ls /usr/share/nginx/html
+```
+
+실행 결과:
+
+```text
+50x.html    index.html
+```
+
+| 파일 | 설명 |
+| --- | --- |
+| index.html | Nginx 기본 웹 페이지 |
+| 50x.html | 서버 오류 발생 시 사용하는 페이지 |
+
+## 31. 컨테이너 내부 검증 결과
+
+| 검증 항목 | 결과 |
+| --- | --- |
+| 컨테이너 내부 접속 | PASS |
+| 사용자 확인 | PASS |
+| 작업 디렉터리 확인 | PASS |
+| 파일시스템 조회 | PASS |
+| 운영체제 확인 | PASS |
+| Nginx 버전 확인 | PASS |
+| Nginx 설정 조회 | PASS |
+| 웹 콘텐츠 확인 | PASS |
+
+컨테이너 내부 환경 및 Nginx 설정 구조를 확인하였다.
+설정 파일 및 웹 콘텐츠는 변경하지 않았다.
