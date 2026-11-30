@@ -996,3 +996,58 @@ podman ps
 
 컨테이너 생명주기 관리 명령어를 실습하였다.
 기존 컨테이너와 이미지는 삭제하지 않았다.
+
+## 40. 컨테이너 실시간 로그 모니터링
+
+```bash
+podman logs -f nginx-lab
+```
+
+### 명령어 옵션 설명
+
+- logs: 컨테이너 로그 조회
+- -f: 새로운 로그가 발생할 때 지속적으로 출력
+- nginx-lab: 모니터링 대상 컨테이너
+
+## 41. Graceful Shutdown 확인
+
+### 주요 로그
+
+```text
+signal 3 (SIGQUIT) received, shutting down
+gracefully shutting down
+worker process 25 exited with code 0
+worker process 26 exited with code 0
+worker process 27 exited with code 0
+worker process 28 exited with code 0
+```
+
+Nginx가 종료 신호를 수신한 후
+Worker Process를 정상적으로 종료하였다.
+
+Graceful Shutdown은 기존 요청 처리를 마무리할 수 있도록
+서비스를 정상적으로 종료하는 방식이다.
+
+## 42. 컨테이너 생명주기 로그 분석
+
+| 시각 (UTC) | 이벤트 | 결과 |
+| --- | --- | --- |
+| 01:17:37 | Nginx 최초 실행 | 성공 |
+| 01:17:58 | HTTP GET 요청 | 200 |
+| 01:26:02 | Nginx 중지 | 정상 종료 |
+| 01:26:11 | Nginx 시작 | 성공 |
+| 01:26:25 | HTTP HEAD 요청 | 200 |
+| 01:26:34 | Nginx 재시작 | 정상 종료 및 실행 |
+
+## 43. 실시간 로그 조회 검증
+
+| 검증 항목 | 결과 |
+| --- | --- |
+| 로그 Follow 모드 실행 | PASS |
+| Nginx 시작 로그 확인 | PASS |
+| Graceful Shutdown 확인 | PASS |
+| Worker Process 정상 종료 | PASS |
+| HTTP GET 200 확인 | PASS |
+| HTTP HEAD 200 확인 | PASS |
+| 컨테이너 재시작 로그 확인 | PASS |
+| 신규 요청 실시간 로그 출력 | 미검증 |
