@@ -40,3 +40,24 @@ Control Plane의 관리에 따라 Pod를 실행한다.
 
 CPU, 메모리 등의 컴퓨팅 자원을 제공하고
 가상머신이나 애플리케이션을 실행하는 서버이다.
+
+## Namespace (네임스페이스)
+
+하나의 Kubernetes 클러스터 내부에서 리소스를 논리적으로 구분하는 공간이다.
+예를 들어 ci, dev, staging 등의 환경을 분리할 수 있다.
+Namespace만으로 네트워크 격리나 자원 경합 방지가 보장되지는 않는다.
+
+## Manifest (매니페스트)
+
+Kubernetes 리소스의 목표 설정을 정의한 문서이다.
+일반적으로 YAML 형식으로 작성하며 Deployment, Service 등을 정의한다.
+
+## Desired State (목표 상태)
+
+실행되어야 할 Pod 수, 이미지 버전 등 관리자가 원하는 리소스 상태이다.
+Kubernetes와 Argo CD는 각자의 역할에 따라 실제 상태와 목표 상태를 조정한다.
+
+## CRD (Custom Resource Definition)
+
+Kubernetes API에 새로운 리소스 종류를 추가하기 위한 정의이다.
+Tekton의 Task와 Pipeline 등은 사용자 정의 리소스로 관리할 수 있다.

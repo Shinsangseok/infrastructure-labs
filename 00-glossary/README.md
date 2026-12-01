@@ -12,6 +12,8 @@
 - [가상화](./virtualization.md)
 - [Kubernetes](./kubernetes.md)
 - [인공지능 및 AI 인프라](./ai.md)
+- [네트워크 및 웹](./network.md)
+- [CI/CD 및 배포 자동화](./cicd.md)
 
 ## 정리 기준
 

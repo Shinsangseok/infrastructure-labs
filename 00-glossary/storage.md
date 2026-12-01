@@ -44,3 +44,28 @@ Linux 서버 간 파일 공유에 많이 사용된다.
 
 데이터를 저장하기 위해 할당된 논리적인 저장 공간이다.
 컨테이너에서는 컨테이너가 삭제되거나 재생성되더라도 데이터를 유지하기 위해 사용한다.
+
+## PV (PersistentVolume)
+
+Kubernetes에서 제공되는 영구 저장 볼륨을 나타내는 리소스이다.
+
+## PVC (PersistentVolumeClaim)
+
+사용할 저장 공간과 접근 조건 등을 요청하는 Kubernetes 리소스이다.
+PVC와 연결된 저장소가 유지되는 동안 Pod 재생성 이후에도 데이터를 사용할 수 있다.
+
+## emptyDir
+
+동일 Pod 내부의 컨테이너들이 공유할 수 있는 임시 볼륨이다.
+Pod가 노드에서 제거되면 저장된 데이터도 삭제된다.
+
+## Shared Workspace (공유 작업 공간)
+
+CI 작업 사이에서 소스코드 또는 빌드 결과물을 전달하는 공간이다.
+동일 Task Pod 내에서는 emptyDir를, 서로 다른 Task Pod 사이에서는 PVC 등의 공유 수단을 검토할 수 있다.
+PVC가 필수인 것은 아니며 이미지 아카이브 저장, 재사용 및 삭제 정책을 별도로 구현해야 한다.
+
+## 참고 문서
+
+- [Tekton Workspaces](https://tekton.dev/docs/pipelines/workspaces/)
+- [Kubernetes Ephemeral Volumes](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/)
