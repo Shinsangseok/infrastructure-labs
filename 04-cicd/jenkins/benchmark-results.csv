@@ -1,0 +1,7 @@
+﻿run,storage,bind_mount,build_seconds,exit_code,sampling,samples,mean_wa_pct,max_wa_pct,wa_ge_50_sample_pct,google_auth
+A1,fuse-overlayfs,no,771.715,0,missing,,,,,2.63.1
+B1,fuse-overlayfs,yes,677.784,0,manual,406,18.54,92,15.52,2.63.2
+C1,native,yes,479.262,0,manual,284,12.96,87,3.17,2.63.2
+A2,fuse-overlayfs,no,631.004,0,auto,315,18.27,98,11.75,2.63.2
+B2,fuse-overlayfs,yes,607.252,0,auto,303,18.27,80,14.19,2.63.2
+C2,native,yes,453.183,0,auto,226,16.51,76,3.1,2.63.2
