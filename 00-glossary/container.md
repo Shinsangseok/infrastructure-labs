@@ -134,6 +134,22 @@ Buildah와 Podman 등에서 이미지 빌드에 활용한다.
 여러 이미지가 동일한 계층을 공유할 수 있으며
 빌드 캐시와 저장 공간 효율화에 활용된다.
 
+## OCI Image Manifest
+
+컨테이너 이미지의 구성 정보를 기록하는 JSON 문서이다.
+Image Config와 각 Layer의 Digest, 크기 및 형식 정보를 포함한다.
+Kubernetes 배포 설정을 의미하는 Manifest와는 구분한다.
+
+## Blob (Binary Large Object)
+
+Registry에서 관리하는 바이너리 데이터 단위이다.
+컨테이너 이미지의 Config와 Layer를 Blob 형태로 저장한다.
+
+## Image Config
+
+컨테이너 이미지의 환경변수, 실행 명령, 작업 디렉터리,
+운영체제 및 CPU 아키텍처 등의 정보를 기록한 JSON 데이터이다.
+
 ## 참고 문서
 
 - [Kubernetes Images](https://kubernetes.io/docs/concepts/containers/images/)

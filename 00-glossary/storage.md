@@ -154,6 +154,24 @@ OverlayFS 기반 저장소를 구성하는 형태이다.
 커널 및 스토리지 드라이버의 제약에 따라
 직접적인 중첩 구성이 지원되지 않을 수 있다.
 
+## Content-Addressable Storage (콘텐츠 주소 기반 저장)
+
+데이터의 이름이 아닌 콘텐츠의 해시값을 기준으로
+데이터를 식별하고 접근하는 저장 방식이다.
+OCI Registry의 Blob 식별 및 무결성 검증에 활용된다.
+
+## Deduplication (중복 제거)
+
+동일한 데이터를 여러 번 저장하지 않고 재사용하는 기술이다.
+Registry에서는 동일한 Blob을 재사용하여
+저장 공간과 데이터 전송량을 줄일 수 있다.
+
+## Garbage Collection (GC)
+
+더 이상 참조되지 않는 데이터를 찾아 정리하는 작업이다.
+Registry에서는 사용되지 않는 Blob 등을 정리하는 데 활용한다.
+이미지 태그 삭제와 실제 저장 공간 반환은 별개의 과정이다.
+
 ## 참고 문서
 
 - [Tekton Workspaces](https://tekton.dev/docs/pipelines/workspaces/)

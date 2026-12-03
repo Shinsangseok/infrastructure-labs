@@ -40,6 +40,18 @@ Webhook을 설정하면 변경 이벤트를 받아 조회를 앞당길 수도 �
 서비스나 API에 접근하기 위한 통신 지점이다.
 예를 들어 `GET https://example.com/api/health`는 상태 확인 API의 접근 지점을 나타낸다.
 
+## Read Timeout / Write Timeout
+
+네트워크 요청의 데이터를 읽거나 응답 데이터를 쓰는
+과정에 적용되는 시간 제한이다.
+정확한 제한 범위는 서버 구현 및 설정에 따라 달라진다.
+
+## Broken Pipe
+
+상대방이 연결을 종료한 상태에서 데이터를 계속 쓰려고
+할 때 발생할 수 있는 오류이다.
+서버 Timeout이나 연결 종료 등이 원인일 수 있다.
+
 ## 참고 문서
 
 - [RFC 3986 — URI Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986.html#section-1.1.3)
