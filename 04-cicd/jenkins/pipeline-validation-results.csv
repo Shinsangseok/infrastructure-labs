@@ -1,0 +1,4 @@
+job,run,storage,bind_mount,push_enabled,deploy_enabled,duration_seconds,built_images,pushed_images,result,cache_condition
+ZeroDefect,7,fuse-overlayfs,no,true,false,1102.351,5,5,SUCCESS,existing_cache
+ZeroDefect-Native,1,native,yes,false,false,1574.614,5,,SUCCESS,initial_project_and_base_build
+ZeroDefect-Native,2,native,yes,true,false,2003.102,5,2,FAILURE,partial_base_cache

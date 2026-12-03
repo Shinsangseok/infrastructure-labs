@@ -8,6 +8,7 @@
 | 기술 | 주요 내용 |
 | --- | --- |
 | [Jenkins](./jenkins/README.md) | Buildah 기반 이미지 빌드 및 스토리지 성능 개선 |
+| [Zot](./zot/README.md) | OCI Registry Blob 전송 장애 분석, Timeout 설정, 내부 연결 검증 |
 
 ## 관련 기술 용어
 
