@@ -1,6 +1,6 @@
 # Zot 대용량 Blob 업로드 장애 분석 및 설정 개선
 
-> 2026-12-03 / STEP 66-5H~66-5Q. 설정 적용과 API 정상화까지 확인. 대용량 Push 재검증은 아직 완료되지 않았다.
+> 2026-12-03 / STEP 66-5H~66-5T. 설정 변경 및 전체 이미지 Push 재검증 완료.
 
 ## 1. 장애 현상
 
@@ -89,11 +89,26 @@ curl -fsS --max-time 5 http://127.0.0.1:5000/v2/
 
 실패 시 작업 중인 Push가 없는지 확인하고 같은 컨테이너를 중지한 뒤 보관한 원본 config를 복사, 재시작 및 API 확인을 수행한다. 컨테이너/Volume 삭제나 이미지 재다운로드는 필요하지 않다. 이번에는 적용 결과가 정상으로 복구를 실행하지 않았다.
 
-## 5. 재검증 계획
+## 5. 재검증 결과
 
-1. 재시작된 컨테이너와 적용 config를 재확인하고, 이전 성공 이미지의 tag/digest Manifest 및 Blob을 검증한다.
-2. serve만 별도로 빌드하고 고유 태그로 Push한다. 실패 시 이미지와 로그를 보존한다(기존 Native #2 태그 이미지는 정리되어 동일 이미지의 단순 재전송은 불가능).
-3. 외부 경로를 유지해 변경된 Timeout의 효과를 먼저 검증한다. 이후 [내부 네트워크 경로](zot-internal-network.md)를 독립적으로 비교한다.
-4. 대용량 PATCH 성공, 최종 Manifest/digest 검증까지 완료해야 장애 해결로 판정한다. `/v2/` 200만으로 해결 완료를 선언하지 않는다.
+| 검증 항목 | 결과 |
+| --- | --- |
+| 기존 database/mlflow Manifest Digest | 변경 없음 |
+| 내부 경로 Serving 단독 Push | PASS (5m 29.936s) |
+| Serving Manifest 및 Config Digest | PASS |
+| Serving Blob 존재 확인 | 9/9 PASS |
+| 기존 도메인 Native #3 Pipeline | SUCCESS |
+| 전체 OCI Manifest 및 Blob 검증 | 5/5, 46/46 PASS |
+| 불필요한 테스트 이미지 | 3개 삭제 |
 
-현재 체크포인트: `ZOT_UPLOAD_TIMEOUT_IDENTIFIED`, `ZOT_TIMEOUT_CONFIG_APPLY_PASS`, `ZOT_POSTCHANGE_IMAGE_VERIFY_PENDING`, `ZOT_LARGE_BLOB_PUSH_RETEST_PENDING`.
+Timeout 변경 이후 기존 도메인에서도 전체 이미지 전송에
+성공했다. 다만 캐시와 기존 Blob 재사용 조건이 달라
+Timeout 변경만의 효과를 독립적으로 입증한 것은 아니다.
+
+실제 이미지 Pull 및 서비스 실행은 후속 배포 단계에서 검증한다.
+설정 파일 영속화와 운영용 TLS/인증 구성도 후속 과제로 유지한다.
+
+현재 체크포인트: `ZOT_TIMEOUT_CONFIG_APPLY_PASS`,
+`SERVING_PUSH_RETEST_PASS`,
+`ZOT_POST_SERVING_PRESERVATION_PASS`,
+`ZOT_NATIVE_BUILD_3_IMAGE_SET_PASS`.

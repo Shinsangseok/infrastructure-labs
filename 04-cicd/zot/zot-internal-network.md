@@ -18,7 +18,7 @@ flowchart LR
 | Jenkins 호스트에서 Registry 내부 IP 라우팅 | 내부 NIC 직접 경로 확인 |
 | Jenkins 호스트 → 내부 Registry `/v2/` | HTTP 200 |
 | Native Agent → 내부 Registry `/v2/` | HTTP 200 |
-| 내부 경로 대용량 Push | 미검증 |
+| 내부 경로 대용량 Push | Serving 단독 Push PASS (5m 29.936s) |
 | Jenkins Registry 주소 전환 | 미적용 |
 
 실습에서 `curl --noproxy '*'`를 사용해 클라이언트 HTTP 프록시 환경변수의 영향을 배제했다. 공개 문서에는 실제 IP 및 외부 접속 주소를 기재하지 않는다.
@@ -35,6 +35,6 @@ podman exec buildah-agent-native \
 
 ## 후속 검증
 
-먼저 기존 경로에서 Timeout 수정 효과를 확인하고, 같은 이미지/압축 조건과 서로 구분되는 고유 태그, Registry Blob 재사용 여부를 통제해 내부 경로와 비교한다. 이미 존재하는 Blob의 deduplication 결과를 전송 성능 개선으로 계산하지 않는다. 실제 운영/폐쇄망에서는 내부 DNS, TLS, 인증, 네트워크 접근 제어를 적용해야 한다. HTTP 200 검증은 운영용 평문 전송을 권장하는 의미가 아니다.
+내부 경로 Serving 단독 Push와 기존 HTTPS 경로 Native #3 전체 Pipeline 검증에 성공했다. 동일 조건의 전송 성능 비교는 후속 최적화 단계로 보류한다. 이미 존재하는 Blob의 deduplication 결과를 전송 성능 개선으로 계산하지 않는다. 실제 운영/폐쇄망에서는 내부 DNS, TLS, 인증, 네트워크 접근 제어를 적용해야 한다. HTTP 200 검증은 운영용 평문 전송을 권장하는 의미가 아니다.
 
-현재 체크포인트: `ZOT_INTERNAL_API_PASS`, `ZOT_INTERNAL_PUSH_PENDING`.
+현재 체크포인트: `ZOT_INTERNAL_API_PASS`, `ZOT_INTERNAL_PUSH_PASS`.

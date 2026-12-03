@@ -37,7 +37,7 @@ Jenkins와 Buildah를 활용한 컨테이너 이미지 빌드 환경을 구축�
 | 문서 | 주요 내용 |
 | --- | --- |
 | [Native Agent 검증](jenkins-native-agent-validation.md) | 독립 Agent 구축, 5종 이미지 빌드 및 Push 검증 |
-| [Pipeline 측정 데이터](pipeline-validation-results.csv) | FUSE #7, Native #1/#2 기록 |
+| [Pipeline 측정 데이터](pipeline-validation-results.csv) | FUSE #7, Native #1/#2/#3 기록 |
 | [스토리지 I/O 분석](jenkins-storage-io-analysis.md) | I/O Wait 및 디스크 측정, 후속 실험 계획 |
 | [Zot Blob 업로드 장애 분석](../zot/zot-blob-upload-timeout.md) | 60초 I/O Timeout 확인, 설정 변경 및 검증 |
 | [Zot 내부 네트워크 검증](../zot/zot-internal-network.md) | 내부 API 연결 확인 및 후속 비교 계획 |
@@ -50,8 +50,10 @@ Jenkins와 Buildah를 활용한 컨테이너 이미지 빌드 환경을 구축�
 - [x] 실제 Jenkins Agent 적용 (별도 검증 노드)
 - [x] Native Pipeline 5종 이미지 빌드 검증
 - [x] Zot Push 장애의 직접 원인 확인 및 Timeout 설정 적용
-- [ ] 재시작 후 기존 이미지 보존 및 대용량 Push 재검증
-- [ ] 동일 조건 전체 Pipeline 성능 비교
+- [x] 재시작 후 기존 이미지 보존 및 대용량 Push 재검증
+- [x] Native #3 전체 이미지 Build/Push 및 OCI 검증
+- [ ] Podman Pod 구성 및 Kubernetes 자동 배포
+- [ ] 동일 조건 전체 Pipeline 성능 비교 (보류)
 - [ ] 스토리지 분리 및 캐시 최적화
 
 본 문서는 개인 실습 환경의 중간 측정 결과이며,

@@ -9,8 +9,9 @@ Jenkins/Buildah에서 생성한 OCI 이미지를 저장하고 전송하는 Regis
 
 - [x] 장애 직접 원인 확인
 - [x] Timeout 후보 설정 검증 및 적용, API 정상 응답
-- [ ] 설정 적용 후 기존 Manifest/Digest 재검증
-- [ ] 대용량 Blob Push 재검증
+- [x] 설정 적용 후 기존 Manifest/Digest 재검증
+- [x] 대용량 Blob Push 및 전체 Pipeline 재검증
+- [x] 내부 경로 Serving 단독 Push 검증
 - [ ] 내부 통신 경로 전환 및 성능 비교
 
 관련: [Jenkins Native Agent 검증](../jenkins/jenkins-native-agent-validation.md)
